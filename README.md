@@ -7,7 +7,9 @@ A collaboration-first workflow management tool for ComfyUI. Manage personal work
 ![Node.js](https://img.shields.io/badge/node.js-18%2B-green.svg)
 ![React](https://img.shields.io/badge/react-18-61DAFB.svg?logo=react&logoColor=white)
 
-![Hero overview image for ComfyUI-Flow-Hub](docs/images/hero.png)
+<p align="center">
+  <img src="docs/images/hero.png" alt="Hero overview image for ComfyUI-Flow-Hub">
+</p>
 
 ## Features
 
@@ -22,9 +24,13 @@ A collaboration-first workflow management tool for ComfyUI. Manage personal work
 - **Settings UI** — Configure the workflow folder and default author from the in-app Settings tab
 - **Environment Overrides** — Lock the publish/personal folders and author via Flow Hub environment variables for managed deployments
 
+<div align="center">
+
 | Grid view | List view |
 | --- | --- |
 | ![Published tab - Grid view](docs/images/grid.png) | ![Published tab - List view](docs/images/list.png) |
+
+</div>
 
 ## Installation
 
@@ -37,9 +43,6 @@ Search for **ComfyUI-Flow-Hub** in ComfyUI-Manager and install.
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/junopark00/ComfyUI-Flow-Hub.git
-cd ComfyUI-Flow-Hub/ui
-npm install
-npm run build
 ```
 
 Restart ComfyUI. The ComfyUI-Flow-Hub tab appears in the sidebar.
@@ -63,7 +66,9 @@ Typical flow:
 
 Open ComfyUI in your browser and click the **ComfyUI-Flow-Hub** tab in the sidebar. On the first run, a setup prompt asks for the **publish folder**. Choose the directory where published `.json` workflow files should be stored. The folder is scanned recursively and a `workflows.db` SQLite file is created in the `.flow_hub` metadata directory.
 
-![First-time setup prompt (publish folder selection)](docs/images/setup.png)
+<p align="center">
+  <img src="docs/images/setup.png" alt="First-time setup prompt (publish folder selection)">
+</p>
 
 ### 2. Personal workspace
 
@@ -73,7 +78,9 @@ The **Personal** tab mirrors your local workflow folder as an interactive file t
 - Toggle the **Bookmark** star on any workflow for quick access.
 - **Save** the current ComfyUI canvas directly into any folder, or **Load** a workflow from the tree onto the canvas.
 
-![Personal workspace flow (create folder -> move workflow -> bookmark -> load/save)](docs/images/personal-workspace-flow.gif)
+<p align="center">
+  <img src="docs/images/personal-workspace-flow.gif" alt="Personal workspace flow (create folder -> move workflow -> bookmark -> load/save)">
+</p>
 
 ### 3. Publish for collaboration
 
@@ -85,7 +92,9 @@ The **Personal** tab mirrors your local workflow folder as an interactive file t
    - **Author**, **Tags** (comma-separated), **Description**, **Thumbnail** (drag & drop or click to upload).
 4. Click **Publish Workflow**. If a file with the same name exists in that category, you'll be asked to overwrite.
 
-![Publish from Personal to Published](docs/images/publish-collaboration-flow.gif)
+<p align="center">
+  <img src="docs/images/publish-collaboration-flow.gif" alt="Publish from Personal to Published">
+</p>
 
 ### 4. Published discovery and reuse
 
@@ -99,13 +108,17 @@ The **Published** tab lists every published workflow found in the folder.
 
 Click a card (Grid) or row (List) to open the **Detail** view, then click **Load Workflow** to replace the current canvas. If the workflow uses node types not currently installed, a warning lists the missing nodes before loading. Use **Import to Personal** to copy the workflow file into your Personal workspace.
 
-![Published browse and reuse flow](docs/images/published-discovery-flow.gif)
+<p align="center">
+  <img src="docs/images/published-discovery-flow.gif" alt="Published browse and reuse flow">
+</p>
 
 ### 5. Edit metadata and thumbnails
 
 In the Detail view, edit name, description, author, tags, category, and thumbnail. **Save Changes** activates as soon as anything is modified (including thumbnail upload/replace/remove). Renaming the category to a new name prompts for confirmation.
 
-![Detail metadata and thumbnail edit](docs/images/detail-edit-flow.gif)
+<p align="center">
+  <img src="docs/images/detail-edit-flow.gif" alt="Detail metadata and thumbnail edit">
+</p>
 
 ### 6. Delete
 
@@ -119,7 +132,9 @@ Open the **Settings** tab inside ComfyUI-Flow-Hub to set:
 - **Publish workspace folder** — Directory scanned for published `.json` workflow files
 - **Default author** — Pre-filled in the Publish / Edit dialogs
 
-![Settings tab (personal/publish folder and default author)](docs/images/settings.png)
+<p align="center">
+  <img src="docs/images/settings.png" alt="Settings tab (personal/publish folder and default author)">
+</p>
 
 ### Environment variables (optional)
 
@@ -131,7 +146,9 @@ Open the **Settings** tab inside ComfyUI-Flow-Hub to set:
 
 When set, the corresponding fields in the Settings UI are disabled and the server enforces the value on every write.
 
-![Settings with env-locked fields](docs/images/settings-locked.png)
+<p align="center">
+  <img src="docs/images/settings-locked.png" alt="Settings with env-locked fields">
+</p>
 
 ## Project Structure
 
