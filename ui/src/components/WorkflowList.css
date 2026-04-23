@@ -1,0 +1,381 @@
+/* List view grid system */
+
+.wb-list {
+  --wb-col-thumb: 96px;
+  --wb-col-name: 220px;
+  --wb-col-category: 140px;
+  --wb-col-desc: 320px;
+  --wb-col-tags: 180px;
+  --wb-col-updated-by: 150px;
+  --wb-col-updated: 130px;
+  --wb-col-created-by: 150px;
+  --wb-col-created: 130px;
+  display: grid;
+  grid-template-columns:
+    var(--wb-col-thumb)
+    var(--wb-col-name)
+    var(--wb-col-category)
+    var(--wb-col-desc)
+    var(--wb-col-tags)
+    var(--wb-col-updated-by)
+    var(--wb-col-updated)
+    var(--wb-col-created-by)
+    var(--wb-col-created)
+    32px;
+  /* thumb | name | category | desc | tags | updated_by | updated | created_by | created | toggle */
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  min-height: 0;
+}
+
+/* Header row */
+
+.wb-list-header {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  gap: 0;
+  padding: 0 8px;
+  height: 32px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--comfy-text-color, #888);
+  border-bottom: 2px solid var(--comfy-border-color, #444);
+  user-select: none;
+  position: sticky;
+  top: 0;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  z-index: 1;
+}
+
+.wb-list-header > * {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  padding: 0 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.wb-list-header > *:last-child {
+  border-right: none;
+}
+
+.wb-col-header-cell {
+  padding-right: 12px;
+}
+
+.wb-list-header .wb-col-header-cell[draggable='true'] {
+  cursor: grab;
+}
+
+.wb-list-header .wb-col-header-cell.wb-col-dragging {
+  cursor: grabbing;
+  opacity: 0.55;
+}
+
+.wb-list-header .wb-col-header-cell.wb-col-drop-before::before,
+.wb-list-header .wb-col-header-cell.wb-col-drop-after::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  background: var(--comfy-primary-color, #4a9eff);
+  border-radius: 999px;
+  z-index: 3;
+}
+
+.wb-list-header .wb-col-header-cell.wb-col-drop-before::before {
+  left: 0;
+}
+
+.wb-list-header .wb-col-header-cell.wb-col-drop-after::after {
+  right: 0;
+}
+
+.wb-col-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 2;
+}
+
+.wb-col-resizer::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 4px;
+  width: 1px;
+  height: 60%;
+  background: rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.wb-col-header-cell:hover .wb-col-resizer::after {
+  opacity: 1;
+}
+
+/* Sortable header */
+.wb-sortable-header {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.15s;
+}
+
+.wb-sortable-header:hover {
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-sortable-header.wb-sorted {
+  color: var(--comfy-primary-color, #4a9eff);
+}
+
+.wb-sort-arrow {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* Data rows */
+
+.wb-list-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--comfy-border-color, #333);
+}
+
+.wb-list-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Thumbnail */
+.wb-list-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #111;
+  border-radius: 3px;
+  cursor: pointer;
+  display: block;
+}
+
+.wb-list-thumb-placeholder {
+  background: var(--comfy-input-bg, #1a1a1a);
+  cursor: default;
+}
+
+/* Name */
+.wb-list-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+/* Category column */
+.wb-col-category {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.wb-cat-label {
+  padding: 1px 5px;
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 12%, transparent);
+  color: var(--comfy-primary-color, #4a9eff);
+  border-radius: 3px;
+}
+
+/* Category badge (grid view only, backward compatibility) */
+.wb-category-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 12%, transparent);
+  color: var(--comfy-primary-color, #4a9eff);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Description */
+.wb-list-desc {
+  font-size: 12px;
+  color: var(--comfy-text-color, #999);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tags */
+.wb-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.wb-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  white-space: nowrap;
+  color: var(--comfy-text-color, #bbb);
+}
+
+/* Meta (updated_by, dates): uses display: contents to flatten into parent grid */
+.wb-list-meta {
+  display: contents;
+}
+
+.wb-list-author,
+.wb-list-date {
+  font-size: 12px;
+  color: var(--comfy-text-color, #888);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Date columns (updated / created) */
+.wb-col-updated,
+.wb-col-created {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+/* Sticky toggle column — pinned to right during horizontal scroll */
+.wb-col-load {
+  position: sticky !important;
+  right: 0;
+  z-index: 2;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  overflow: visible !important;
+}
+
+.wb-list-header .wb-col-load {
+  z-index: 3;
+}
+
+/* Right-click context menu */
+.wb-list-ctx-menu {
+  z-index: 9999;
+  min-width: 180px;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  padding: 4px 0;
+}
+
+.wb-list-ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--comfy-text-color, #ccc);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wb-list-ctx-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+/* Column visibility (user toggle + auto-responsive) — grid-template-columns set via JS inline style */
+.wb-list.wb-col-hide-thumb .wb-col-thumb { display: none; }
+.wb-list.wb-col-hide-category .wb-col-category { display: none; }
+.wb-list.wb-col-hide-desc .wb-col-desc { display: none; }
+.wb-list.wb-col-hide-tags .wb-col-tags { display: none; }
+.wb-list.wb-col-hide-updated-by .wb-col-updated-by { display: none; }
+.wb-list.wb-col-hide-updated .wb-col-updated { display: none; }
+.wb-list.wb-col-hide-created-by .wb-col-created-by { display: none; }
+.wb-list.wb-col-hide-created .wb-col-created { display: none; }
+
+/* Column toggle button (in actions header cell) */
+.wb-col-actions-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-col-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--comfy-text-color, #888);
+  cursor: pointer;
+}
+
+.wb-col-toggle-btn:hover {
+  color: var(--comfy-text-color, #e0e0e0);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Column toggle popup */
+.wb-col-toggle-popup {
+  z-index: 9999;
+  min-width: 180px;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  padding: 4px 0;
+}
+
+.wb-col-toggle-title {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--comfy-text-color, #888);
+  border-bottom: 1px solid var(--comfy-border-color, #333);
+}
+
+.wb-col-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--comfy-text-color, #ccc);
+  cursor: pointer;
+}
+
+.wb-col-toggle-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wb-col-toggle-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--comfy-primary-color, #4a9eff);
+  cursor: pointer;
+  flex-shrink: 0;
+}

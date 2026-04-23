@@ -1,0 +1,383 @@
+/* ── Personal Workspace View ─────────────────────────── */
+
+.wb-personal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Toolbar ─────────────────────────────────────────── */
+
+.wb-personal-toolbar-wrap {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--comfy-border-color, #444);
+}
+
+.wb-personal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  flex-shrink: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.wb-personal-search-wrap {
+  flex: 1;
+  min-width: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wb-personal-search-icon {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.wb-personal-search {
+  width: 100%;
+  padding: 6px 44px 6px 38px;
+  height: 30px;
+  font-size: 13px;
+  background: var(--comfy-input-bg, #181818);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--comfy-text-color, #e0e0e0);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.wb-personal-search:hover {
+  background: var(--comfy-input-bg, #1f1f1f);
+}
+
+.wb-personal-search:focus {
+  border-color: var(--comfy-primary-color, #4a9eff);
+}
+
+.wb-personal-search::placeholder {
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.45;
+}
+
+.wb-personal-search,
+.wb-search-input {
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-personal-bookmark-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.wb-personal-bookmark-toggle:hover {
+  opacity: 0.9;
+}
+
+.wb-personal-bookmark-toggle.active {
+  color: #f5c542;
+  opacity: 1;
+}
+
+.wb-personal-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.wb-personal-toolbar-actions .wb-icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.wb-personal .wb-result-count {
+  padding: 0 12px 6px;
+  font-size: 11px;
+  color: var(--comfy-text-color, #888);
+  opacity: 0.7;
+}
+
+/* ── Tree header (path + expand/collapse) ────────────── */
+
+.wb-tree-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  height: 32px;
+  border-bottom: 2px solid var(--comfy-border-color, #444);
+  background: var(--comfy-menu-bg, #2a2a2a);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.wb-tree-header-path {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.65;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: left;
+}
+
+.wb-tree-header-path-icon {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.wb-tree-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.wb-tree-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  opacity: 0.5;
+  padding: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.wb-tree-header-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Tree body ───────────────────────────────────────── */
+
+.wb-personal-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+  min-height: 60px;
+}
+
+.wb-personal-tree.wb-tree-root-drop {
+  background: transparent;
+  box-shadow: inset 0 2px 0 var(--comfy-primary-color, #4a9eff);
+}
+
+.wb-personal-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  font-size: 13px;
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.5;
+}
+
+/* ── Tree node ───────────────────────────────────────── */
+
+.wb-tree-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s;
+  border-radius: 0;
+  position: relative;
+}
+
+.wb-tree-node:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.wb-tree-node.wb-tree-drop-target {
+  background: rgba(74, 158, 255, 0.32) !important;
+  outline: 1px solid var(--comfy-primary-color, #4a9eff);
+  outline-offset: -1px;
+}
+
+/* Bookmarked action button — always visible even without row hover */
+.wb-tree-action-btn.wb-tree-action-bookmarked {
+  visibility: visible !important;
+  color: #f5c542 !important;
+  opacity: 0.9;
+}
+
+.wb-tree-action-btn.wb-tree-action-bookmarked:hover {
+  opacity: 1;
+}
+
+/* Placeholder keeps action-button slot width consistent on folder rows
+   (folders cannot be bookmarked directly). */
+.wb-tree-action-btn.wb-tree-action-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Non-interactive bookmark indicator shown on folders that contain at
+   least one bookmarked workflow anywhere in their subtree. */
+.wb-tree-action-btn.wb-tree-action-indicator {
+  cursor: default;
+  pointer-events: none;
+}
+
+.wb-tree-node-icon {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.wb-tree-node-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--comfy-text-color, #ddd);
+}
+
+.wb-tree-node-rename-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--comfy-input-bg, #2e2e2e);
+  border: 1px solid var(--comfy-primary-color, #4a9eff);
+  border-radius: 3px;
+  color: var(--comfy-text-color, #ddd);
+  font-size: 13px;
+  padding: 3px 8px;
+  height: 26px;
+  outline: none;
+}
+
+/* Actions: 4-slot grid so columns align across folder / workflow rows */
+.wb-tree-node-actions {
+  display: grid;
+  grid-template-columns: 24px 24px 24px 24px;
+  gap: 2px;
+  align-items: center;
+  flex-shrink: 0;
+  visibility: hidden;
+}
+
+
+.wb-tree-node:hover .wb-tree-node-actions {
+  visibility: visible;
+}
+
+.wb-tree-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.wb-tree-action-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Drag handle ─────────────────────────────────────── */
+
+.wb-tree-node[draggable='true'] {
+  cursor: grab;
+}
+
+.wb-tree-node[draggable='true']:active {
+  cursor: grabbing;
+}
+
+/* ── Loading / error ─────────────────────────────────── */
+
+.wb-personal-loading,
+.wb-personal-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  font-size: 13px;
+  color: var(--comfy-text-color, #aaa);
+}
+
+.wb-personal-error {
+  color: var(--comfy-error-color, #e74c3c);
+}
+
+/* ── New folder input ────────────────────────────────── */
+
+.wb-tree-new-folder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  min-height: 32px;
+}
+
+.wb-tree-new-folder input {
+  flex: 1;
+  background: var(--comfy-input-bg, #2e2e2e);
+  border: 1px solid var(--comfy-primary-color, #4a9eff);
+  border-radius: 3px;
+  color: var(--comfy-text-color, #ddd);
+  font-size: 13px;
+  padding: 3px 8px;
+  height: 26px;
+  outline: none;
+}
+
+.wb-save-current-input {
+  width: 100%;
+  height: 30px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: var(--comfy-input-bg, #1a1a1a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-radius: 4px;
+  color: var(--comfy-text-color, #ddd);
+}

@@ -1,0 +1,144 @@
+/* ── Filter Panel (popup via portal) ──────────────────── */
+
+.wb-filter-panel {
+  z-index: 9999;
+  width: 260px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.wb-filter-clear-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--comfy-primary-color, #4a9eff);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--comfy-border-color, #333);
+  cursor: pointer;
+}
+
+.wb-filter-clear-all:hover {
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 10%, transparent);
+}
+
+.wb-filter-clear-all:disabled {
+  color: var(--comfy-text-color, #777);
+  cursor: default;
+}
+
+.wb-filter-clear-all:disabled:hover {
+  background: transparent;
+}
+
+.wb-filter-section {
+  padding: 0 12px;
+}
+
+.wb-filter-section + .wb-filter-section {
+  border-top: 1px solid var(--comfy-border-color, #333);
+}
+
+.wb-filter-section-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--comfy-text-color, #ccc);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wb-filter-section-header:hover {
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-filter-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: 6px;
+}
+
+.wb-filter-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--comfy-text-color, #ccc);
+}
+
+.wb-filter-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Percentage bar (ShotGrid-style) */
+.wb-filter-bar {
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 18%, transparent);
+  border-radius: 0 3px 3px 0;
+  pointer-events: none;
+}
+
+.wb-filter-item input[type='checkbox'] {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--comfy-primary-color, #4a9eff);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wb-filter-item-label {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-filter-item-count {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--comfy-text-color, #888);
+  min-width: 20px;
+  text-align: right;
+}
+
+.wb-filter-show-more {
+  padding: 4px 4px 2px;
+  font-size: 11px;
+  color: var(--comfy-text-color, #888);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wb-filter-show-more:hover {
+  color: var(--comfy-primary-color, #4a9eff);
+}

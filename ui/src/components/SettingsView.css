@@ -1,0 +1,234 @@
+.wb-settings {
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-settings-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wb-settings-error {
+  padding: 8px 10px;
+  background: color-mix(in srgb, var(--comfy-error-color, #e74c3c) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--comfy-error-color, #e74c3c) 45%, transparent);
+  border-radius: 4px;
+  color: var(--comfy-error-color, #ff8080);
+  font-size: 12px;
+}
+
+.wb-settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-settings-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-settings-help {
+  font-size: 11px;
+  opacity: 0.55;
+  margin-bottom: 4px;
+}
+
+/* When the folder field is locked by an env var, highlight the help text
+   in the primary accent color so users notice it. */
+.wb-settings-help-locked {
+  color: var(--comfy-primary-color, #4a9eff);
+  opacity: 1;
+  font-weight: 500;
+}
+
+.wb-settings-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.wb-settings-input-row input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  height: 32px;
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: inherit;
+  background: var(--comfy-input-bg, #181818);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--comfy-text-color, #e0e0e0);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.wb-settings-input-row input[type='text']:hover:not(:disabled):not(.wb-readonly) {
+  background: var(--comfy-input-bg, #1f1f1f);
+}
+
+.wb-settings-input-row input[type='text']:focus {
+  border-color: var(--comfy-primary-color, #4a9eff);
+}
+
+/* Folder field: input + pick button inside a single visually unified box,
+   so total width matches plain text inputs (e.g., author). */
+.wb-settings-folder-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  height: 32px;
+  background: var(--comfy-input-bg, #181818);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.wb-settings-folder-field:hover:not(.wb-readonly) {
+  background: var(--comfy-input-bg, #1f1f1f);
+}
+
+.wb-settings-folder-field:focus-within {
+  border-color: var(--comfy-primary-color, #4a9eff);
+}
+
+.wb-settings-folder-field input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--comfy-text-color, #e0e0e0);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.wb-settings-folder-field input[type='text']:hover {
+  background: transparent;
+}
+
+.wb-settings-folder-field input[type='text']:focus {
+  border: none;
+}
+
+.wb-settings-folder-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: background 0.15s, opacity 0.15s, color 0.15s;
+}
+
+.wb-settings-folder-pick:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+  color: #fff;
+}
+
+.wb-settings-folder-pick:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Read-only / locked input: dim the text to communicate non-editability
+   while keeping the value legible. Browsers fully grey-out :disabled, but
+   we want a softer effect that still reads as "locked, not broken". */
+.wb-settings-input-row input[type='text'].wb-readonly,
+.wb-settings-input-row input[type='text']:disabled {
+  color: color-mix(in srgb, var(--comfy-text-color, #e0e0e0) 45%, transparent);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.wb-settings-saved {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--comfy-primary-color, #4a9eff);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+/* Reserved-space status indicator: always occupies layout so the input
+   width does not jump when the saved/loading icon appears. */
+.wb-settings-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--comfy-primary-color, #4a9eff);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.wb-settings-status.visible {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.wb-settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 26px;
+  padding: 4px 14px 5px;
+  border-top: 1px solid var(--comfy-border-color, #3f3f3f);
+  background: transparent;
+}
+
+.wb-settings-footer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--comfy-text-color, #9a9a9a);
+  opacity: 0.78;
+  line-height: 1.2;
+  font-style: italic;
+}
+
+.wb-settings-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  width: auto;
+  color: var(--comfy-primary-color, #4a9eff);
+  text-decoration: none;
+  opacity: 0.96;
+  font-size: 11px;
+  line-height: 1.2;
+  font-style: italic;
+}
+
+.wb-settings-footer-link:hover {
+  text-decoration: underline;
+  opacity: 1;
+}

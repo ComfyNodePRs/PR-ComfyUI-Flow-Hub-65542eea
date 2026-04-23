@@ -1,0 +1,30 @@
+.wb-alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-alert-dialog {
+  background: var(--comfy-menu-bg, #2a2a2a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 280px;
+  max-width: 420px;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-alert-message {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wb-alert-actions {
+  display: flex;
+  justify-content: flex-end;
+}

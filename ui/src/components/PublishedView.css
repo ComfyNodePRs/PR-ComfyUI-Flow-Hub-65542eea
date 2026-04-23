@@ -1,0 +1,45 @@
+.wb-published {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.wb-toolbar-filter-wrap {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.wb-results {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+.wb-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--comfy-text-color, #aaa);
+  font-size: 13px;
+}
+
+.wb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 24px;
+  color: var(--comfy-text-color, #888);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.wb-error {
+  color: var(--comfy-error-color, #e74c3c);
+}

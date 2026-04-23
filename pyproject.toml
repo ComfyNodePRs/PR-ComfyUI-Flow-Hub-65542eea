@@ -1,0 +1,25 @@
+[project]
+name = "ComfyUI-Flow-Hub"
+description = "Collaboration-first workflow management for ComfyUI with personal workspaces, publishing, and published libraries."
+version = "0.1.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "junopark00" }]
+keywords = ["comfyui", "comfyui-custom-node", "workflow", "workflow-management", "flow-hub"]
+dependencies = ["aiohttp"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Framework :: AsyncIO",
+]
+
+[project.urls]
+Repository = "https://github.com/junopark00/ComfyUI-Flow-Hub"
+"Bug Tracker" = "https://github.com/junopark00/ComfyUI-Flow-Hub/issues"
+
+[tool.comfy]
+PublisherId = "junopark00"
+DisplayName = "ComfyUI-Flow-Hub"
+includes = ["dist/"]

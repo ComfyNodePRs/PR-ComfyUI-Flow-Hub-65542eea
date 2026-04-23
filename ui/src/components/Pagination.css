@@ -1,0 +1,29 @@
+.wb-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--comfy-border-color, #444);
+  flex-shrink: 0;
+}
+
+.wb-pagination-btn {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.wb-pagination-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.wb-pagination-info {
+  font-size: 12px;
+  color: var(--comfy-text-color, #aaa);
+}
+
+.wb-pagination-total {
+  opacity: 0.6;
+}

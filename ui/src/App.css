@@ -1,0 +1,269 @@
+/* ── App Shell ────────────────────────────────────────── */
+
+/* Sidebar tab — fills container */
+.wb-inline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  color: var(--comfy-text-color, #e0e0e0);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.wb-inline .wb-header {
+  border-bottom: 1px solid var(--comfy-border-color, #444);
+}
+
+.wb-inline .wb-body {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+
+.wb-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 14px;
+  min-height: 62px;
+  box-sizing: border-box;
+}
+
+.wb-brand {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  margin-right: 4px;
+}
+
+.wb-brand-name {
+  font-family: 'Inter', 'Segoe UI', 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-brand-version {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+/* Header buttons: borderless, ghost style like ComfyUI's built-in sidebar */
+.wb-header .wb-btn,
+.wb-header .wb-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.75;
+  border-radius: 8px;
+  transition: background 0.15s, opacity 0.15s, color 0.15s;
+}
+
+.wb-header .wb-btn:hover,
+.wb-header .wb-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-header .wb-icon-btn.active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: transparent;
+  color: var(--comfy-text-color, #fff);
+  opacity: 1;
+}
+
+.wb-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 32px;
+  margin-left: auto;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.wb-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+  z-index: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.wb-tab-indicator-personal {
+  border-radius: 8px 0 0 8px;
+}
+
+.wb-tab-indicator-published {
+  border-radius: 0 8px 8px 0;
+}
+
+/* Suppress the slide for one paint when leaving Settings, so the indicator
+   simply fades in at the new tab position instead of sliding across. */
+.wb-tab-indicator.wb-no-slide {
+  transition: opacity 0.2s ease;
+}
+
+.wb-tab {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 12px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+  box-sizing: border-box;
+  text-align: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.wb-tab + .wb-tab {
+  box-shadow: none;
+}
+
+.wb-tab:hover {
+  color: #fff;
+}
+
+.wb-tab.active {
+  color: #fff;
+}
+
+/* ── Body ────────────────────────────────────────────── */
+
+.wb-body {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Common Button Styles ────────────────────────────── */
+
+.wb-btn {
+  padding: 4px 10px;
+  height: 30px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 8px;
+  color: var(--comfy-text-color, #ddd);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.wb-btn:hover:not(.wb-btn-primary):not(.wb-btn-danger):not(.active) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.wb-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.wb-btn-primary {
+  background: var(--comfy-primary-color, #4a9eff);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.wb-btn-primary:hover {
+  filter: brightness(1.15);
+}
+
+.wb-btn-danger {
+  background: var(--comfy-error-color, #e74c3c);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.wb-btn-danger:hover {
+  filter: brightness(1.15);
+}
+
+.wb-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.75;
+  border-radius: 8px;
+  transition: background 0.15s, opacity 0.15s, color 0.15s;
+}
+
+.wb-icon-btn:hover:not(:disabled):not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+  color: #ffffff;
+}
+
+.wb-icon-btn.active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: transparent;
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* ── Loading / Empty ─────────────────────────────────── */
+
+.wb-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--comfy-text-color, #aaa);
+  font-size: 13px;
+}
+
+/* ── Spin animation ──────────────────────────────────── */
+
+@keyframes wb-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wb-spin {
+  animation: wb-spin 1s linear infinite;
+}

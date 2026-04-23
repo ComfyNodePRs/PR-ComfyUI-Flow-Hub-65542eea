@@ -1,0 +1,43 @@
+.wb-ac-wrap {
+  position: relative;
+}
+
+.wb-ac-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 13px;
+  background: var(--comfy-input-bg, #1a1a1a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-radius: 4px;
+  color: var(--comfy-text-color, #e0e0e0);
+  outline: none;
+}
+
+.wb-ac-input:focus {
+  border-color: var(--comfy-primary-color, #4a9eff);
+}
+
+.wb-ac-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  border: 1px solid var(--comfy-border-color, #444);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  z-index: 10;
+}
+
+.wb-ac-option {
+  padding: 6px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-ac-option:hover {
+  background: var(--comfy-input-bg, #333);
+}

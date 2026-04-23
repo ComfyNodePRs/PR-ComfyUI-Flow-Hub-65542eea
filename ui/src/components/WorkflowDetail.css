@@ -1,0 +1,155 @@
+.wb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+  overflow-y: auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.wb-detail-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--comfy-text-color, #aaa);
+  font-size: 13px;
+}
+
+/* Back button */
+.wb-back-row {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wb-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+/* Form fields */
+.wb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--comfy-text-color, #ccc);
+}
+
+.wb-field input,
+.wb-field textarea {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: inherit;
+  background: var(--comfy-input-bg, #181818);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--comfy-text-color, #e0e0e0);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.wb-field input:hover:not(:disabled):not(.wb-readonly),
+.wb-field textarea:hover:not(:disabled) {
+  background: var(--comfy-input-bg, #1f1f1f);
+}
+
+.wb-field input:focus,
+.wb-field textarea:focus {
+  border-color: var(--comfy-primary-color, #4a9eff);
+}
+
+/* Read-only / locked input: dim text to communicate non-editability */
+.wb-field input.wb-readonly,
+.wb-field input:disabled,
+.wb-field textarea:disabled {
+  color: color-mix(in srgb, var(--comfy-text-color, #e0e0e0) 45%, transparent);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.wb-field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--comfy-text-color, #ccc);
+}
+
+/* Form rows */
+.wb-form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.wb-form-row-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.wb-thumb-desc-row {
+  align-items: stretch;
+}
+
+.wb-thumb-desc-row > .wb-form-row-item {
+  flex: 1;
+}
+
+.wb-thumb-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-desc-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-desc-field textarea {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  overflow-y: auto;
+}
+
+/* Meta line */
+.wb-detail-meta {
+  font-size: 11px;
+  color: var(--comfy-text-color, #888);
+  opacity: 0.7;
+}
+
+/* Actions */
+.wb-detail-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+
+.wb-detail-actions .wb-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px 14px;
+}
+
+/* Checkbox label */
+.wb-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  color: var(--comfy-text-color, #ccc);
+}

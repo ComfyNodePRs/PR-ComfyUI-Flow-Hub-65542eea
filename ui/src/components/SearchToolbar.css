@@ -1,0 +1,280 @@
+.wb-toolbar-wrap {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--comfy-border-color, #444);
+}
+
+.wb-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  align-items: center;
+}
+
+.wb-result-count {
+  padding: 0 12px 6px;
+  font-size: 11px;
+  color: var(--comfy-text-color, #888);
+  opacity: 0.7;
+}
+
+.wb-search-input-wrap {
+  flex: 1;
+  min-width: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wb-search-icon {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.wb-search-input {
+  width: 100%;
+  padding: 6px 12px 6px 38px;
+  height: 30px;
+  font-size: 13px;
+  background: var(--comfy-input-bg, #181818);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--comfy-text-color, #e0e0e0);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.wb-search-input:hover {
+  background: var(--comfy-input-bg, #1f1f1f);
+}
+
+.wb-search-input::placeholder {
+  color: var(--comfy-text-color, #aaa);
+  opacity: 0.45;
+}
+
+.wb-search-input:focus {
+  border-color: var(--comfy-primary-color, #4a9eff);
+}
+
+/* Filter */
+.wb-btn.wb-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  line-height: 1;
+  font-size: 12px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  color: var(--comfy-text-color, #aaa);
+}
+
+.wb-btn.wb-filter-btn:hover {
+  color: #fff;
+}
+
+.wb-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--comfy-primary-color, #4a9eff);
+  background: #fff;
+  border-radius: 9px;
+}
+
+.wb-filter-active {
+  color: #fff !important;
+  background: var(--comfy-primary-color, #4a9eff) !important;
+  border-color: var(--comfy-primary-color, #4a9eff) !important;
+}
+
+.wb-filter-open {
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 15%, transparent);
+}
+
+/* Sort group: select + order button as one segmented control */
+.wb-sort-group {
+  display: inline-flex;
+  align-items: stretch;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+  gap: 0;
+  color: var(--comfy-text-color, #aaa);
+}
+
+.wb-sort-group .wb-sort-select {
+  height: 100%;
+  background: transparent;
+  border-radius: 0;
+  padding: 0 26px 0 10px;
+  margin: 0;
+  color: var(--comfy-text-color, #aaa);
+  outline: none;
+  box-shadow: none;
+}
+
+.wb-sort-group .wb-sort-select:focus,
+.wb-sort-group .wb-sort-select:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.wb-sort-group .wb-sort-select:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.wb-sort-group-divider,
+.wb-sort-group::before {
+  content: none;
+}
+
+.wb-sort-order-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.wb-sort-order-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Sort */
+.wb-sort-select {
+  padding: 0 28px 0 10px;
+  height: 32px;
+  font-size: 12px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 8px;
+  color: var(--comfy-text-color, #e0e0e0);
+  cursor: pointer;
+  color-scheme: dark;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e0e0e0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.wb-sort-select:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.wb-sort-select option {
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+/* View toggles */
+.wb-view-toggles {
+  position: relative;
+  display: flex;
+  height: 32px;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.wb-view-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.wb-view-toggles .wb-btn {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  transition: color 0.15s;
+}
+
+.wb-view-toggles .wb-btn:first-of-type {
+  border-radius: 8px 0 0 8px;
+}
+
+.wb-view-toggles .wb-btn:last-of-type {
+  border-radius: 0 8px 8px 0;
+}
+
+.wb-view-toggle.active {
+  color: #fff;
+}
+
+.wb-view-toggles .wb-btn:hover {
+  color: #fff;
+}
+
+/* Refresh */
+.wb-refresh-btn.wb-has-changes {
+  position: relative;
+  color: #f39c12;
+}
+
+.wb-refresh-btn.wb-has-changes::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  background: var(--comfy-error-color, #e74c3c);
+  border-radius: 50%;
+  animation: wb-pulse 1.5s infinite;
+}
+
+@keyframes wb-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* One-shot rotation feedback when the refresh button is clicked.
+   Targets only the inner icon so the button background (incl. the
+   "has-changes" highlight) is unaffected. */
+@keyframes wb-refresh-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wb-refresh-btn.wb-spinning > svg {
+  animation: wb-refresh-rotate 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}

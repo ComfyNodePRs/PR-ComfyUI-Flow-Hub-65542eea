@@ -1,0 +1,49 @@
+.wb-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-setup h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.wb-setup p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.7;
+  max-width: 360px;
+}
+
+.wb-setup-error {
+  color: var(--comfy-error-color, #e74c3c);
+  opacity: 1 !important;
+  font-size: 12px;
+}
+
+.wb-setup-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+@keyframes wb-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wb-spin {
+  animation: wb-spin 1s linear infinite;
+}
