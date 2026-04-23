@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -44,7 +45,7 @@ jobs:
           git push
 
       - name: Publish Custom Node
-        uses: Comfy-Org/publish-node-action@main
+        uses: Comfy-Org/publish-node-action@v1
         with:
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
           skip_checkout: "true"
@@ -97,4 +98,3 @@ jobs:
               --title "$TAG" \
               --generate-notes
             echo "Created release $TAG"
-          fi
